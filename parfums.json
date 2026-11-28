@@ -13,19 +13,19 @@
   {
    "id": "coolwater",
    "marque": "Davidoff",
-   "nom": "Cool Water Man EDT",
-   "genre": "Homme",
+   "nom": "Cool Water Woman EDT",
+   "genre": "Femme",
    "gamme": "Discount",
-   "famille": "Aquatique · frais",
+   "famille": "Aquatique · floral",
    "couleur": "#2f8fd0"
   },
   {
    "id": "blueseduction",
    "marque": "Antonio Banderas",
-   "nom": "Blue Seduction Man EDT",
-   "genre": "Homme",
+   "nom": "Blue Seduction for Women EDT",
+   "genre": "Femme",
    "gamme": "Discount",
-   "famille": "Frais · épicé",
+   "famille": "Fruité · floral",
    "couleur": "#2a5fb5"
   },
   {
