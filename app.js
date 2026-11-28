@@ -154,7 +154,7 @@ function paintNuancier(){
   SCENTS.forEach(function(s,i){
     if(genre!=="Tous"&&s.g!==genre)return;
     var b=document.createElement("button");b.type="button";b.setAttribute("role","listitem");b.className="g-"+s.g.charAt(0).toLowerCase();b.setAttribute("aria-pressed",selPerfume===i?"true":"false");
-    b.innerHTML='<span class="fl" style="--c:'+s.c+'">'+bottleSvg(s.c)+'</span><span><em class="gtag">'+esc(s.g)+'</em><small>'+esc(s.marque)+'</small><b>'+esc(s.nom)+'</b><i>'+esc(s.genre)+'</i></span>';
+    var tl={Discount:1,Standard:2,Premium:3}[s.g]||1;b.innerHTML='<span class="pc-top"><span class="tier" data-t="'+tl+'"><i></i><i></i><i></i></span><em class="gtag">'+esc(s.g)+'</em></span><small>'+esc(s.marque)+'</small><b>'+esc(s.nom)+'</b><i class="pc-g">'+esc(s.genre)+' · '+esc(s.f)+'</i>';
     b.addEventListener("click",function(){selectPerfume(i,true)});nu.appendChild(b);
   });
 }
