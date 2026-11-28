@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Sans+3:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="style.css?v=40">
+<link rel="stylesheet" href="style.css?v=41">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -31,7 +31,7 @@
   <div class="wrap">
     <a class="brand" href="#haut" aria-label="Le Dernier Pshit, accueil"><img class="mark" src="assets/logo-mark.svg" alt=""><span>Le Dernier <em class="pshit">Pshit</em></span></a>
     <nav aria-label="Navigation principale"><ul id="navList">
-      <li><a href="#idee">Le concept</a></li><li><a href="#essayer">Essayer</a></li><li><a href="#parfums">Parfums</a></li><li><a href="#formules">Prix</a></li><li><a href="#carte">Où nous trouver</a></li><li><a href="#club">Application</a></li><li><a href="#projet">Le projet</a></li>
+      <li><a href="#idee">Concept</a></li><li><a href="#parfums">Parfums</a></li><li><a href="#formules">Prix</a></li><li><a href="#carte">Bornes</a></li><li><a href="#projet">Projet</a></li>
     </ul></nav>
     <a class="btn btn-gold" href="#video" data-vid id="vNav"><svg><use href="#play"/></svg>Voir la vidéo</a>
   </div>
@@ -81,6 +81,41 @@
   </div>
 </section>
 
+<!-- CONCEPT -->
+<section id="idee" class="sec band band-dark">
+  <div class="wrap">
+    <div class="maquette">
+      <div class="rv">
+        <span class="kicker">Le concept</span>
+        <h2>Se parfumer en sortant, <em>sans acheter un flacon.</em></h2>
+        <p class="lead">Le parfum du matin disparaît quand on en a le plus besoin, et on n'emporte pas un flacon fragile et cher. Notre borne propose neuf parfums de marque en trois gammes, vaporisés à la demande ou emportés en petit flacon, dans les lieux de passage de Dijon.</p>
+        <div class="stats3" id="rings">
+          <div class="kst rv"><b data-count="74" data-suffix=" %">74 %</b><span>ont envie de se reparfumer dans la journée</span></div>
+          <div class="kst rv d1"><b data-count="60" data-suffix=" %">60 %</b><span>trouvent que leur parfum tient moins de 4 heures</span></div>
+          <div class="kst rv d2"><b data-count="56" data-suffix=" %">56 %</b><span>pensent utiliser la borne</span></div>
+        </div>
+        <p class="small" style="margin-top:14px">Source : notre questionnaire anonyme (Google Forms), diffusé début novembre 2026. Côté marché, 95 % des hommes et 97 % des femmes de 18-25 ans se parfument (Ipsos BVA, octobre 2025).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SONDAGE -->
+<section id="sondage" class="sec band band-deep">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="kicker">Notre questionnaire</span><h2>Ce que disent <em>nos répondants.</em></h2>
+      <p>Questionnaire anonyme diffusé début novembre 2026 sur LinkedIn, auprès d'étudiants et de notre entourage.</p></div>
+    <div class="bento">
+      <article class="tile w4 rv"><span class="t-k">Où nous installer</span><b class="big">54&nbsp;%</b><p>veulent une borne dans les toilettes de restaurants et les centres commerciaux.</p><p class="t-sub">Gares 39&nbsp;% · Universités 37&nbsp;% · Bars 37&nbsp;%</p></article>
+      <article class="tile rv d1"><span class="t-k">Confiance</span><b class="big">72&nbsp;%</b><p>citent d'abord l'hygiène de la machine.</p></article>
+      <article class="tile rv"><span class="t-k">Format</span><b class="big">90&nbsp;%</b><p>préfèrent emporter un flacon, surtout le 3 ml (58&nbsp;%).</p></article>
+      <article class="tile rv d1"><span class="t-k">Public</span><b class="big">47&nbsp;%</b><p>ont entre 18 et 24 ans, et 63&nbsp;% sont des femmes.</p></article>
+      <article class="tile rv d2"><span class="t-k">Le concept</span><b class="big">51&nbsp;%</b><p>lui donnent 4 ou 5 sur 5. Le nom : 49&nbsp;%.</p></article>
+    </div>
+    <p class="bento-note rv">Les plus demandés : Dior Sauvage, Miss Dior, Black Opium, Chanel, Azzaro, One Million, Lady Million, Angel, La Vie est Belle.</p>
+  </div>
+</section>
+
 <!-- VIDEO -->
 <section id="video" class="sec band band-dark vsec">
   <div class="wrap">
@@ -91,6 +126,7 @@
     </div>
   </div>
 </section>
+
 <!-- ESSAYER -->
 <section id="essayer" class="sec band band-deep">
   <div class="wrap">
@@ -136,58 +172,11 @@
   </div>
 </section>
 
-<!-- CONCEPT -->
-<section id="idee" class="sec band band-dark">
-  <div class="wrap">
-    <div class="maquette">
-      <div class="rv">
-        <span class="kicker">Le concept</span>
-        <h2>Se parfumer en sortant, <em>sans acheter un flacon.</em></h2>
-        <p class="lead">Le parfum du matin disparaît quand on en a le plus besoin, et on n'emporte pas un flacon fragile et cher. Notre borne propose neuf parfums de marque en trois gammes, vaporisés à la demande ou emportés en petit flacon, dans les lieux de passage de Dijon.</p>
-        <div class="stats3" id="rings">
-          <div class="kst rv"><b data-count="74" data-suffix=" %">74 %</b><span>ont envie de se reparfumer dans la journée</span></div>
-          <div class="kst rv d1"><b data-count="60" data-suffix=" %">60 %</b><span>trouvent que leur parfum tient moins de 4 heures</span></div>
-          <div class="kst rv d2"><b data-count="56" data-suffix=" %">56 %</b><span>pensent utiliser la borne</span></div>
-        </div>
-        <p class="small" style="margin-top:14px">Source : notre questionnaire anonyme (Google Forms), diffusé début novembre 2026. Côté marché, 95 % des hommes et 97 % des femmes de 18-25 ans se parfument (Ipsos BVA, octobre 2025).</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SONDAGE -->
-<section id="sondage" class="sec band band-deep">
-  <div class="wrap">
-    <div class="sec-head rv"><span class="kicker">Notre questionnaire</span><h2>Ce que disent <em>nos répondants.</em></h2>
-      <p>Un questionnaire anonyme d'environ 3 minutes, sur Google Forms, diffusé début novembre 2026 sur LinkedIn, auprès d'étudiants, via nos réseaux et notre entourage.</p></div>
-    <div class="survey">
-      <div class="sv-card rv">
-        <h3>Où te trouver ?</h3><p class="small">Plusieurs réponses possibles</p>
-        <ul class="bars"><li><span class="bl">Toilettes de restaurants</span><b>54 %</b><span class="bt"><i style="--w:54%"></i></span></li><li><span class="bl">Centres commerciaux</span><b>54 %</b><span class="bt"><i style="--w:54%"></i></span></li><li><span class="bl">Gares et aéroports</span><b>39 %</b><span class="bt"><i style="--w:39%"></i></span></li><li><span class="bl">Universités et écoles</span><b>37 %</b><span class="bt"><i style="--w:37%"></i></span></li><li><span class="bl">Bars et boîtes de nuit</span><b>37 %</b><span class="bt"><i style="--w:37%"></i></span></li></ul>
-      </div>
-      <div class="sv-card rv d1">
-        <h3>Ce qui donne confiance</h3><p class="small">Pour utiliser un distributeur</p>
-        <ul class="bars"><li><span class="bl">Hygiène de la machine</span><b>72 %</b><span class="bt"><i style="--w:72%"></i></span></li><li><span class="bl">Authenticité des parfums</span><b>51 %</b><span class="bt"><i style="--w:51%"></i></span></li><li><span class="bl">Choix de parfums</span><b>44 %</b><span class="bt"><i style="--w:44%"></i></span></li><li><span class="bl">Prix</span><b>42 %</b><span class="bt"><i style="--w:42%"></i></span></li></ul>
-      </div>
-      <div class="sv-card rv d2">
-        <h3>Quel format ?</h3><p class="small">Format préféré</p>
-        <ul class="bars"><li><span class="bl">Petit flacon 3 ml</span><b>58 %</b><span class="bt"><i style="--w:58%"></i></span></li><li><span class="bl">Flacon 5 ml</span><b>32 %</b><span class="bt"><i style="--w:32%"></i></span></li><li><span class="bl">Pshit seul 0,1 ml</span><b>2 %</b><span class="bt"><i style="--w:2%"></i></span></li></ul>
-      </div>
-    </div>
-    <p class="sv-wish rv"><span>Les plus demandés</span>Dior Sauvage · Miss Dior · Black Opium · Chanel · Azzaro · One Million · Lady Million · Angel · La Vie est Belle</p>
-    <div class="sv-facts rv">
-      <div class="kpi"><b>47 %</b><span>des répondants ont entre 18 et 24 ans (63 % de femmes au total)</span></div>
-      <div class="kpi"><b>51 %</b><span>donnent 4 ou 5 sur 5 au concept de la borne</span></div>
-      <div class="kpi"><b>49 %</b><span>donnent 4 ou 5 sur 5 au nom « Le Dernier Pshit »</span></div>
-    </div>
-  </div>
-</section>
-
 <!-- PARFUMS -->
-<section id="parfums" class="sec band band-deep">
+<section id="parfums" class="sec band band-dark">
   <div class="wrap">
     <div class="sec-head rv"><span class="kicker">Les 9 parfums</span><h2>Des marques que <em>tu connais déjà.</em></h2>
-      <p>Trois parfums par gamme, pour homme, pour femme et mixtes. Touches-en un pour voir où il est disponible, en ce moment, dans les bornes.</p></div>
+      <p>Trois par gamme, pour femme, pour homme ou mixtes. Touches-en un pour voir où il est disponible.</p></div>
     <div class="filters rv" id="genreBtns" role="group" aria-label="Filtrer par gamme">
       <button type="button" class="on" data-g="Tous">Tous</button><button type="button" data-g="Discount">Discount</button><button type="button" data-g="Standard">Standard</button><button type="button" data-g="Premium">Premium</button>
     </div>
@@ -199,26 +188,6 @@
       <div class="r-avail" id="rAvail"></div>
     </div>
     <p class="small rv" style="margin-top:20px">Marques citées de façon factuelle, sans partenariat officiel. Les parfums sont des produits finis et scellés ; la liste des allergènes (INCI) figure sur l'étiquette de chaque flacon.</p>
-  </div>
-</section>
-
-<!-- CARTE -->
-<section id="carte" class="sec band band-dark">
-  <div class="wrap">
-    <div class="sec-head rv"><span class="kicker">Où nous trouver</span><h2>Trois bornes <em>à Dijon.</em></h2>
-      <p>Salsapelpa, place Darcy et Toison d'Or pour la première année. Active ta position pour connaître le temps de trajet, ou touche la carte pour simuler un point de départ.</p></div>
-    <div class="demo-banner rv" id="demoBanner" hidden><i></i><span><b>Aperçu.</b> Les bornes ne sont pas encore installées : les emplacements sont ceux envisagés pour le lancement, et les disponibilités sont simulées.</span></div>
-    <div class="mapgrid">
-      <div class="mapbox rv d1">
-        <div id="map" role="application" aria-label="Carte des bornes à Dijon"></div>
-        <div class="map-tools">
-          <button class="btn btn-gold" type="button" id="locBtn"><svg><use href="#pin"/></svg><span>Me localiser</span></button>
-          <label class="pick-wrap"><span>Je veux</span><select id="pickSel" aria-label="Choisir un parfum"></select></label>
-        </div>
-        <p class="small" id="locNote" aria-live="polite">Position non partagée. Touche la carte pour simuler un point de départ.</p>
-      </div>
-      <div class="borne-side rv d2"><div class="borne-list" id="borneList" aria-live="polite"></div></div>
-    </div>
   </div>
 </section>
 
@@ -262,24 +231,23 @@
   </div>
 </section>
 
-<!-- PROJET -->
-<section id="projet" class="sec band band-dark">
+<!-- CARTE -->
+<section id="carte" class="sec band band-dark">
   <div class="wrap">
-    <div class="sec-head rv"><span class="kicker">Le projet</span><h2>Un petit nombre de bornes à Dijon, <em>d'abord.</em></h2>
-      <p>Nous commençons par trois bornes à Dijon pour tester la demande et maîtriser nos déplacements avant de nous étendre. Deux acteurs proposent déjà des distributeurs en France (Perfumatic, Mikalya), mais aucun ne vend de format à emporter.</p></div>
-    <h3 class="sub-h rv">Le déploiement sur trois ans</h3>
-    <div class="plan rv">
-      <article><span class="yr">Année 1</span><b>3 bornes</b><p>Dijon, installées en janvier 2027 pour valider les emplacements.</p><dl><div><dt>Chiffre d'affaires</dt><dd>57 510 €</dd></div><div><dt>Résultat net</dt><dd>11 272 €</dd></div><div><dt>Investissement</dt><dd>16 950 €</dd></div></dl></article>
-      <article><span class="yr">Année 2</span><b>6 bornes</b><p>Achats échelonnés pour ménager la trésorerie.</p><dl><div><dt>Chiffre d'affaires</dt><dd>127 800 €</dd></div><div><dt>Résultat net</dt><dd>28 414 €</dd></div><div><dt>Investissement</dt><dd>15 600 €</dd></div></dl></article>
-      <article><span class="yr">Année 3</span><b>10 bornes</b><p>Recrutement d'un préparateur-technicien au-delà de 10 bornes.</p><dl><div><dt>Chiffre d'affaires</dt><dd>244 418 €</dd></div><div><dt>Résultat net</dt><dd>50 236 €</dd></div><div><dt>Investissement</dt><dd>20 800 €</dd></div></dl></article>
+    <div class="sec-head rv"><span class="kicker">Où nous trouver</span><h2>Trois bornes <em>à Dijon.</em></h2>
+      <p>Salsapelpa, place Darcy et Toison d'Or. Active ta position pour voir le temps de trajet.</p></div>
+    <div class="demo-banner rv" id="demoBanner" hidden><i></i><span><b>Aperçu.</b> Les bornes ne sont pas encore installées : les emplacements sont ceux envisagés pour le lancement, et les disponibilités sont simulées.</span></div>
+    <div class="mapgrid">
+      <div class="mapbox rv d1">
+        <div id="map" role="application" aria-label="Carte des bornes à Dijon"></div>
+        <div class="map-tools">
+          <button class="btn btn-gold" type="button" id="locBtn"><svg><use href="#pin"/></svg><span>Me localiser</span></button>
+          <label class="pick-wrap"><span>Je veux</span><select id="pickSel" aria-label="Choisir un parfum"></select></label>
+        </div>
+        <p class="small" id="locNote" aria-live="polite">Position non partagée. Touche la carte pour simuler un point de départ.</p>
+      </div>
+      <div class="borne-side rv d2"><div class="borne-list" id="borneList" aria-live="polite"></div></div>
     </div>
-    <p class="small rv" style="margin:14px 0 26px">Financé par 25 000 € de capital (5 associés × 5 000 €) et 5 000 € de subvention ou sponsoring en années 1 et 2, sans emprunt. Une borne installée coûte 5 200 € ; le point mort est à environ 204 ventes par mois et par borne, contre 300 prévues la première année. Ce sont des hypothèses d'équipe, pas des certitudes.</p>
-    <h3 class="sub-h rv">Notre stratégie de communication</h3>
-    <ol class="road r3 rv" id="road">
-      <li><b>Le lancement</b><span>0 à 6 mois</span><p>Créer la curiosité et la notoriété.</p></li>
-      <li><b>Le développement</b><span>6 à 12 mois</span><p>Installer la confiance et déclencher l'usage.</p></li>
-      <li><b>La fidélisation</b><span>Après 12 mois</span><p>Créer une communauté.</p></li>
-    </ol>
   </div>
 </section>
 
@@ -306,6 +274,27 @@
         <button class="btn btn-gold club-btn" id="addPshit" type="button">Ajouter un pshit</button>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- PROJET -->
+<section id="projet" class="sec band band-dark">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="kicker">Le projet</span><h2>Un petit nombre de bornes à Dijon, <em>d'abord.</em></h2>
+      <p>Trois bornes la première année, puis six et dix. Perfumatic et Mikalya existent déjà, mais aucun ne vend de format à emporter.</p></div>
+    <h3 class="sub-h rv">Le déploiement sur trois ans</h3>
+    <div class="plan rv">
+      <article><span class="yr">Année 1</span><b>3 bornes</b><p>Dijon, installées en janvier 2027 pour valider les emplacements.</p><dl><div><dt>Chiffre d'affaires</dt><dd>57 510 €</dd></div><div><dt>Résultat net</dt><dd>11 272 €</dd></div><div><dt>Investissement</dt><dd>16 950 €</dd></div></dl></article>
+      <article><span class="yr">Année 2</span><b>6 bornes</b><p>Achats échelonnés pour ménager la trésorerie.</p><dl><div><dt>Chiffre d'affaires</dt><dd>127 800 €</dd></div><div><dt>Résultat net</dt><dd>28 414 €</dd></div><div><dt>Investissement</dt><dd>15 600 €</dd></div></dl></article>
+      <article><span class="yr">Année 3</span><b>10 bornes</b><p>Recrutement d'un préparateur-technicien au-delà de 10 bornes.</p><dl><div><dt>Chiffre d'affaires</dt><dd>244 418 €</dd></div><div><dt>Résultat net</dt><dd>50 236 €</dd></div><div><dt>Investissement</dt><dd>20 800 €</dd></div></dl></article>
+    </div>
+    <p class="small rv" style="margin:14px 0 26px">Financé par 25 000 € de capital (5 associés × 5 000 €) et 5 000 € de subvention ou sponsoring en années 1 et 2, sans emprunt. Une borne installée coûte 5 200 € ; le point mort est à environ 204 ventes par mois et par borne, contre 300 prévues la première année. Ce sont des hypothèses d'équipe, pas des certitudes.</p>
+    <h3 class="sub-h rv">Notre stratégie de communication</h3>
+    <ol class="road r3 rv" id="road">
+      <li><b>Le lancement</b><span>0 à 6 mois</span><p>Créer la curiosité et la notoriété.</p></li>
+      <li><b>Le développement</b><span>6 à 12 mois</span><p>Installer la confiance et déclencher l'usage.</p></li>
+      <li><b>La fidélisation</b><span>Après 12 mois</span><p>Créer une communauté.</p></li>
+    </ol>
   </div>
 </section>
 
@@ -338,6 +327,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="assets/GLTFLoader.js?v=36"></script>
 <script src="borne3d.js?v=36"></script>
-<script src="app.js?v=40"></script>
+<script src="app.js?v=41"></script>
 </body>
 </html>
