@@ -185,12 +185,16 @@ function fetchRoute(b){
   if(!user)return Promise.resolve();
   var k=routeKey(b);if(routeCache[k]&&routeCache[k].real)return Promise.resolve(routeCache[k]);
   var base=user.lng+","+user.lat+";"+b.lng+","+b.lat;
-  function get(u){var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){ctl&&ctl.abort()},6000);return fetch(u,ctl?{signal:ctl.signal}:{}).then(function(r){clearTimeout(tm);return r.json()}).catch(function(){clearTimeout(tm);return null})}
-  return Promise.all([get("https://routing.openstreetmap.de/routed-foot/route/v1/foot/"+base+"?overview=full&geometries=geojson"),get("https://routing.openstreetmap.de/routed-car/route/v1/driving/"+base+"?overview=false")]).then(function(r){
-    var f=r[0]&&r[0].routes&&r[0].routes[0],c=r[1]&&r[1].routes&&r[1].routes[0],e=est(b);
-    if(!f&&!c)return;
-    var km=f?f.distance/1000:e.km;
-    routeCache[k]={km:km,walk:f?f.duration/60:e.walk,bike:km/15*60,car:c?c.duration/60+1:e.car,geo:f?f.geometry:null,real:!!f};return routeCache[k];
+  function get(u){var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){ctl&&ctl.abort()},10000);return fetch(u,ctl?{signal:ctl.signal}:{}).then(function(r){clearTimeout(tm);return r.ok?r.json():null}).catch(function(){clearTimeout(tm);return null})}
+  function first(j){return j&&j.routes&&j.routes[0]?j.routes[0]:null}
+  var q="?overview=full&geometries=geojson";
+  /* itinéraire à pied qui suit les rues ; deux serveurs de secours si le premier ne répond pas */
+  return get("https://routing.openstreetmap.de/routed-foot/route/v1/foot/"+base+q).then(function(j){var f=first(j);if(f)return{f:f,foot:true};
+    return get("https://routing.openstreetmap.de/routed-car/route/v1/driving/"+base+q).then(function(j2){var f2=first(j2);if(f2)return{f:f2,foot:false};
+      return get("https://router.project-osrm.org/route/v1/driving/"+base+q).then(function(j3){var f3=first(j3);return f3?{f:f3,foot:false}:null})})
+  }).then(function(r){
+    if(!r)return;var f=r.f,km=f.distance/1000;
+    routeCache[k]={km:km,walk:r.foot?f.duration/60:km/4.8*60,bike:km/15*60,car:Math.max(1,km/25*60+2),geo:f.geometry,real:true};return routeCache[k];
   });
 }
 var ICON_BORNE='<svg viewBox="0 0 44 64"><path d="M8 62V20Q8 4 22 4Q36 4 36 20V62Z" fill="#1b1534" stroke="#e2b64a" stroke-width="2"/><rect x="13" y="22" width="18" height="13" rx="2" fill="#07050f" stroke="#a78bfa" stroke-width="1"/><rect x="15" y="25" width="4" height="7" rx="1" fill="#d0342c"/><rect x="20" y="25" width="4" height="7" rx="1" fill="#e8c33a"/><rect x="25" y="25" width="4" height="7" rx="1" fill="#7a42d6"/><rect x="14" y="44" width="16" height="10" rx="3" fill="#07050f" stroke="#e2b64a" stroke-width="1.5"/><path d="M17 11q5-3 9 0" stroke="#e2b64a" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="19.5" y="8" width="5" height="4" fill="none" stroke="#e2b64a" stroke-width="1.2"/></svg>';
@@ -260,7 +264,8 @@ function setUser(pos,sim){
   $("#locNote").textContent=sim?"Point de départ simulé : "+(pos.label||"point choisi sur la carte")+". Touche la carte pour le déplacer, ou active ta position.":"Position en direct activée. Les temps de trajet se mettent à jour quand tu bouges.";
   paintBornes();
   var go=orderedBornes()[0];if(!selBorne||selBorne===null)selBorne=go.id;
-  Promise.all(BORNES.map(fetchRoute)).then(function(){paintBornes();drawRoute()});
+  var uk=user.lat+","+user.lng,seq=BORNES.slice().sort(function(a,b){return(a.id===selBorne?0:1)-(b.id===selBorne?0:1)});
+  seq.reduce(function(p,b){return p.then(function(){if(!user||user.lat+","+user.lng!==uk)return;return fetchRoute(b).then(function(){paintBornes();drawRoute()})})},Promise.resolve());
   drawRoute();
 }
 function drawRoute(){
@@ -268,7 +273,8 @@ function drawRoute(){
   var b=BORNES.filter(function(x){return x.id===selBorne})[0],e=eta(b),k=routeKey(b);
   if(routeLayer){map.removeLayer(routeLayer);routeLayer=null}
   var pts=e&&e.geo?e.geo.coordinates.map(function(c){return[c[1],c[0]]}):[[user.lat,user.lng],[b.lat,b.lng]];
-  routeLayer=L.polyline(pts,{color:"#6b46c1",weight:6,opacity:.95,className:"route",lineCap:"round"}).addTo(map);
+  /* tant que l'itinéraire par les rues n'est pas calculé : simple pointillé discret, jamais un trait plein à travers les immeubles */
+  routeLayer=e&&e.geo?L.polyline(pts,{color:"#6b46c1",weight:6,opacity:.95,className:"route",lineCap:"round",lineJoin:"round"}).addTo(map):L.polyline(pts,{color:"#a78bfa",weight:3,opacity:.6,dashArray:"2 10",lineCap:"round",className:"route-wait"}).addTo(map);
   if(k!==lastRouteKey){lastRouteKey=k;map.fitBounds(L.latLngBounds(pts).pad(.35),{animate:!reduce,duration:.9,maxZoom:16})}
 }
 function chooseBorne(id,pan){
