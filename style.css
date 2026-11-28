@@ -637,3 +637,81 @@ html{-webkit-text-size-adjust:100%}
 .filters button.g-d.on,.filters button.g-s.on,.filters button.g-p.on{background:var(--gc);color:#1b1534}
 .nuancier button.g-d,.nuancier button.g-s,.nuancier button.g-p{border-left:4px solid var(--gc)}
 .gtag{display:inline-block;font-style:normal;font-family:var(--f-ui);font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:var(--gc);color:#1b1534;margin-bottom:4px}
+
+/* v40 : refonte visuelle (vidéo compacte, chiffres, questionnaire, parfums sobres, tableau des prix) */
+/* vidéo : taille raisonnable sur ordinateur */
+.vbox2{width:min(640px,100%,calc(62vh * 16 / 9))}
+.vsec{padding-block:40px 48px}
+.vsec .vtitle{font-size:clamp(1.4rem,3vw,1.9rem);margin-bottom:16px}
+/* chiffres clés : bandeau sobre */
+.stats3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:30px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats3 .kst{padding:26px 24px 24px;display:grid;gap:8px;align-content:start}
+.stats3 .kst+.kst{border-left:1px solid var(--line)}
+.stats3 b{font-family:var(--f-ui);font-weight:800;font-size:clamp(2.4rem,5vw,3.6rem);line-height:1;letter-spacing:-.04em;background:linear-gradient(180deg,#fff,var(--gold-pale) 70%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats3 span{color:var(--muted);font-size:.98rem;max-width:26ch;line-height:1.45}
+/* questionnaire : lisible, une seule couleur */
+.survey{gap:16px}
+.sv-card{padding:24px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01))}
+.sv-card h3{font-size:1.15rem}
+.sv-card>.small{margin-top:2px}
+.bars{margin-top:20px;gap:16px}
+.bars li{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l v" "t t";gap:7px 14px}
+.bars .bl{font-size:.95rem;color:#e6def7}
+.bars b{font-size:1rem;color:#fff}
+.bars li:first-child b{color:var(--gold-pale)}
+.bars .bt{height:4px;background:rgba(255,255,255,.07)}
+.bars .bt i{background:rgba(226,182,74,.55)}
+.bars li:first-child .bt i{background:var(--gold)}
+.sv-wish{margin-top:16px;padding:14px 20px;border:1px solid var(--line);border-radius:14px;color:#d8d0ee;font-size:.95rem;line-height:1.6}
+.sv-wish span{display:inline-block;margin-right:12px;font-family:var(--f-ui);font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.sv-facts .kpi{background:none}
+.sv-facts .kpi b{color:#fff}
+/* indicateur de gamme : 1, 2 ou 3 points dorés */
+.tier{display:inline-flex;gap:3px;vertical-align:middle;margin-right:8px}
+.tier i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.18)}
+.tier[data-t="1"] i:nth-child(-n+1),.tier[data-t="2"] i:nth-child(-n+2),.tier[data-t="3"] i{background:var(--gold)}
+/* parfums : cartes sobres, sans dessins ni couleurs */
+.filters button.g-d,.filters button.g-s,.filters button.g-p{border-color:var(--line);color:var(--muted)}
+.filters button:hover{border-color:rgba(226,182,74,.5);color:var(--cream)}
+.nuancier{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.nuancier button,.nuancier button.g-d,.nuancier button.g-s,.nuancier button.g-p{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:18px 20px;border:1px solid var(--line);border-left:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01))}
+.nuancier button[aria-pressed=true]{border-color:var(--gold);background:linear-gradient(180deg,rgba(226,182,74,.12),rgba(226,182,74,.03))}
+.nuancier .pc-top{display:flex;align-items:center;margin-bottom:8px}
+.nuancier .gtag{background:none;padding:0;margin:0;color:var(--dim);font-size:.66rem;letter-spacing:.14em}
+.nuancier small{color:var(--gold);opacity:.9}
+.nuancier b{font-size:1.05rem}
+.nuancier i.pc-g{font-size:.8rem;color:var(--dim)}
+/* prix : un seul tableau comparatif */
+.ptable{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:linear-gradient(180deg,rgba(107,70,193,.14),rgba(255,255,255,.015))}
+.pt-row{display:grid;grid-template-columns:1.1fr repeat(3,1fr);align-items:center}
+.pt-row>div{padding:16px 22px;font-family:var(--f-ui)}
+.pt-row+.pt-row{border-top:1px solid var(--line)}
+.pt-head>div{padding-block:22px 18px;align-self:end}
+.pt-head b{display:block;font-size:1.15rem;font-weight:800}
+.pt-head small{display:block;margin-top:2px;font-size:.78rem;color:var(--dim)}
+.pt-cap{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.pt-row [role=rowheader]{display:flex;align-items:center;font-weight:700;color:#e6def7}
+.pt-row [role=cell]{font-size:1.6rem;font-weight:800;letter-spacing:-.03em;color:#fff}
+.pt-star{background:rgba(226,182,74,.07)}
+.pt-row [role=cell].pt-star{color:var(--gold-pale)}
+.pt-badge{display:inline-block;margin-bottom:8px;padding:3px 10px;border-radius:99px;background:var(--gold);color:#1b1534;font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.pt-foot [role=cell]{font-size:.8rem;font-weight:700;letter-spacing:.02em;color:var(--muted)}
+.pt-foot [role=cell].pt-star{color:var(--gold-pale)}
+@media(max-width:860px){
+  .stats3 .kst{padding:16px 10px}
+  .stats3 span{font-size:.8rem}
+  .stats3 b{font-size:1.9rem}
+  .nuancier{grid-template-columns:1fr 1fr;gap:8px}
+  .nuancier button,.nuancier button.g-d,.nuancier button.g-s,.nuancier button.g-p{padding:12px 14px}
+  .nuancier b{font-size:.9rem}
+  .nuancier i.pc-g{font-size:.7rem}
+  .sv-wish{font-size:.85rem;padding:12px 14px}
+  .pt-row{grid-template-columns:.9fr repeat(3,1fr)}
+  .pt-row>div{padding:12px 8px}
+  .pt-head b{font-size:.85rem}.pt-head small{font-size:.66rem}
+  .pt-badge{font-size:.56rem;padding:2px 6px}
+  .pt-row [role=rowheader]{font-size:.8rem;flex-direction:column;align-items:flex-start;gap:4px}
+  .pt-row [role=rowheader] .tier{margin:0}
+  .pt-row [role=cell]{font-size:1.15rem}
+  .pt-foot [role=cell]{font-size:.66rem}
+}
