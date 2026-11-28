@@ -796,3 +796,54 @@ html{-webkit-text-size-adjust:100%}
   .plan article,.road li{padding:18px;border-radius:20px}
   .demo-banner{margin:-16px auto 20px;font-size:.8rem}
 }
+
+/* v42 : ordinateur moins « zoomé », chaque section tient dans l'écran */
+@media(min-width:861px){
+  html{font-size:15px}
+  .sec{padding-block:clamp(64px,7vw,104px)}
+  .vsec{padding-block:clamp(48px,5vw,72px)}
+  .sec-head{gap:10px;margin-bottom:clamp(28px,3.2vw,44px)}
+  .sec h2,.sec-head h2{font-size:clamp(2rem,3.4vw,2.9rem)}
+  .sec-head p{font-size:1.05rem}
+  .sub-h{font-size:clamp(1.3rem,2vw,1.7rem);margin:clamp(48px,5vw,72px) 0 22px}
+  .maquette h2{max-width:20ch}
+  .maquette .lead{font-size:1.05rem}
+  .stats3{margin-top:clamp(32px,4vw,48px)}
+  .stats3 b{font-size:clamp(2.6rem,4.4vw,3.6rem)}
+  .stats3 span{font-size:.95rem}
+  .maquette .small{margin-top:28px!important}
+  .bento{gap:12px;max-width:1040px;margin-inline:auto}
+  .tile{min-height:170px;padding:24px 26px;border-radius:24px;gap:6px}
+  .tile .big{font-size:clamp(2.4rem,3.6vw,3.2rem)}
+  .tile.w4 .big{font-size:clamp(3rem,4.6vw,4rem)}
+  .tile p{font-size:.95rem}
+  .bento-note{margin-top:20px;font-size:.85rem}
+  .vbox2{width:min(600px,100%,calc(58vh * 16 / 9))}
+  .nuancier{max-width:1040px;margin-inline:auto;gap:10px}
+  .nuancier button,.nuancier button.g-d,.nuancier button.g-s,.nuancier button.g-p{padding:14px 18px;border-radius:18px}
+  .nuancier .pc-top{margin-bottom:4px}
+  .nuancier b{font-size:.98rem}
+  .filters{margin-bottom:22px}
+  .result{max-width:1040px;margin-inline:auto;margin-top:12px;padding:16px 20px}
+  .orb{width:56px;height:56px}
+  .result h3{font-size:1.3rem}
+  .ptable{max-width:900px;margin-inline:auto;border-radius:24px}
+  .pt-row>div{padding:11px 20px}
+  .pt-head>div{padding-block:16px 12px}
+  .pt-head b{font-size:1.02rem}
+  .pt-row [role=cell]{font-size:1.3rem}
+  .pt-badge{margin-bottom:5px}
+  .pt-foot [role=cell]{font-size:.78rem}
+  .recharge{margin-top:18px;font-size:.92rem}
+  .calc{max-width:900px;margin-inline:auto;padding:22px 26px;border-radius:24px}
+  .calc-wrap .sub-h{margin-top:40px}
+  .plan{max-width:1040px;margin-inline:auto}
+  .plan article,.road li{padding:18px 20px;border-radius:20px}
+  .plan article>b{font-size:1.35rem}
+  .road{max-width:1040px;margin-inline:auto}
+  .demo-banner{margin:-18px auto 20px}
+  .mapgrid{gap:16px}
+  .bc{padding:12px 16px;border-radius:18px}
+  .club h2{margin-bottom:16px}.club ul{gap:10px;margin-bottom:20px}
+  .final h2{font-size:clamp(2rem,3.6vw,3rem)}
+}
