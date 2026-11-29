@@ -43,7 +43,7 @@ h2{font-size:92px;line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:
 /* couverture */
 .brand{display:flex;align-items:center;gap:16px;margin-bottom:44px;font-size:28px;font-weight:800;letter-spacing:.06em}
 .brand img{width:44px;height:52px}
-.team{display:flex;gap:40px;margin-top:auto}
+.team{display:flex;gap:34px;margin-top:auto;max-width:1150px;flex-wrap:wrap}
 .team p{margin:0;font-size:24px;color:var(--dim);line-height:1.35}
 .team b{display:block;color:var(--cream);font-size:26px}
 /* problème */
@@ -66,9 +66,9 @@ h2{font-size:92px;line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:
 .fm .ml{margin:0 0 4px;font-size:26px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
 .fm .d{margin:0;font-size:24px;color:var(--muted)}
 .fm .pz{margin:0;font-size:60px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
-.scentname{position:absolute;left:250px;bottom:200px;width:600px;text-align:center}
+.scentname{margin-top:28px;display:flex;gap:18px;align-items:baseline}
 .scentname p{margin:0;font-size:24px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-.scentname b{display:block;font-size:40px;margin-top:6px}
+.scentname b{font-size:36px}
 /* cible */
 .c4{display:flex;gap:80px;margin-top:auto;align-items:flex-end}
 .rings{display:flex;gap:40px}
@@ -94,7 +94,7 @@ h2{font-size:92px;line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:
 .op p{margin:0;font-size:28px;line-height:1.3;color:var(--muted)}
 .op b{color:var(--cream)}
 /* modèle */
-.badge{position:absolute;right:128px;top:120px;margin:0;font-size:40px;font-weight:800;color:#14101F;background:var(--gold);padding:18px 34px;border-radius:999px;box-shadow:0 20px 60px rgba(226,182,74,.35)}
+.badge{align-self:flex-start;margin-top:34px!important;margin:0;font-size:40px;font-weight:800;color:#14101F;background:var(--gold);padding:18px 34px;border-radius:999px;box-shadow:0 20px 60px rgba(226,182,74,.35)}
 .bars{display:flex;flex-direction:column;gap:40px;margin-top:auto}
 .bar{display:flex;align-items:center;gap:32px}
 .bar .y{width:200px;margin:0;font-size:24px;color:var(--dim)}
@@ -128,13 +128,14 @@ h2{font-size:92px;line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:
 .coin.zero p{color:#3A2C08}
 .tre{position:relative;flex:1;height:470px}
 .tre svg{width:860px;height:440px;overflow:visible}
-.tre .lbl{position:absolute;margin:0;font-size:22px;font-weight:700;color:var(--dim)}
+.tre .lbl{position:absolute;white-space:nowrap;margin:0;font-size:22px;font-weight:700;color:var(--dim)}
 .tre .end{position:absolute;margin:0;font-size:52px;font-weight:800;color:var(--gold)}
 /* fin */
-.fin{margin-left:auto;width:1000px;display:flex;flex-direction:column;justify-content:center;flex:1}
-.scan{display:flex;gap:44px;align-items:center;margin-top:60px}
+.fin{margin-left:auto;width:1040px;display:flex;flex-direction:column;justify-content:center;flex:1}
+.scan{display:flex;gap:44px;align-items:center;margin-top:44px}
+.fin h1{font-size:150px}
 .qr{position:relative;padding:22px;border-radius:32px;background:var(--cream);flex:none}
-.qr svg{display:block;width:300px;height:300px}
+.qr svg{display:block;width:270px;height:270px}
 .qr::after{content:"";position:absolute;inset:-6px;border-radius:38px;border:4px solid var(--gold);animation:ping 1.8s ease-out infinite}
 @keyframes ping{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.18)}}
 .scan p{margin:0;font-size:36px;line-height:1.35;color:var(--muted)}
@@ -203,13 +204,13 @@ body:hover .nav{opacity:.7}
 <div class="sol">
 <p class="kick a">Notre réponse</p>
 <h2 class="split">Une borne. Neuf parfums. <br><span class="it">Un pshit dès 1 €.</span></h2>
+<div class="scentname a"><p>À l’écran <span id="sg">Discount</span></p><b id="sn">Lattafa · Yara EDP</b></div>
 <div class="fmts">
 <div class="fm a"><svg viewBox="0 0 70 90"><path d="M35 8 C55 38 62 52 62 62 A27 27 0 0 1 8 62 C8 52 15 38 35 8Z" fill="#E2B64A"/></svg><div class="tx"><p class="ml">Le Pshit · 0,1 ml</p><p class="d">Une pulvérisation, zéro contact</p></div><p class="pz">1–3 €</p></div>
 <div class="fm star a"><svg viewBox="0 0 70 90"><rect x="21" y="34" width="28" height="50" rx="8" fill="#E2B64A"/><rect x="30" y="22" width="10" height="13" fill="#E2B64A"/><rect x="26" y="12" width="18" height="11" rx="3" fill="#F3D98B"/></svg><div class="tx"><p class="ml">Petit flacon · 3 ml</p><p class="d">Le préféré : 58 % des répondants</p></div><p class="pz">3–20 €</p></div>
 <div class="fm a"><svg viewBox="0 0 70 90"><rect x="13" y="30" width="44" height="58" rx="10" fill="#E2B64A"/><rect x="28" y="16" width="14" height="15" fill="#E2B64A"/><rect x="22" y="4" width="26" height="13" rx="3" fill="#F3D98B"/></svg><div class="tx"><p class="ml">Moyen flacon · 5 ml</p><p class="d">Pour tester avant d’acheter</p></div><p class="pz">5–30 €</p></div>
 </div>
 </div>
-<div class="scentname a"><p id="sg">Discount</p><b id="sn">Lattafa · Yara EDP</b></div>
 </section>
 
 <section class="sl" data-who="Anton" data-t="1:10 – 1:35">
@@ -314,7 +315,7 @@ body:hover .nav{opacity:.7}
 <circle id="tend" cx="820" cy="60" r="18" fill="#E2B64A" stroke="#F5EFE6" stroke-width="6"/>
 </svg>
 <p class="end" style="left:460px;top:0">+<span class="cnt" data-to="77799">77 799</span> €</p>
-<p class="lbl" style="left:0;top:420px">Janv. 2027</p><p class="lbl" style="left:228px;top:420px">Fin 2027</p><p class="lbl" style="left:478px;top:420px">Fin 2028</p><p class="lbl" style="left:770px;top:420px">Fin 2029</p>
+<p class="lbl" style="left:0;top:420px">Janv. 2027</p><p class="lbl" style="left:228px;top:420px">Fin 2027</p><p class="lbl" style="left:478px;top:420px">Fin 2028</p><p class="lbl" style="left:745px;top:420px">Fin 2029</p>
 </div>
 </div>
 </section>
@@ -360,11 +361,11 @@ const state={scent:0};let B=null;
 try{if(window.THREE&&window.PshitBorne){B=window.PshitBorne.create($('#gl'),$('#box3d'),{rot:-.4},{scents:SCENTS,state});if(B){B.wide=true;B.resize()}}}catch(e){B=null}
 if(!B)$('#box3d').classList.add('no-webgl');
 const CAM=[
- {show:1,rot:-.55,off:2.3,cam:{x:0,y:.3,z:9.6,lx:0,ly:.1},step:0,spray:0,idle:1},
+ {show:1,rot:-.55,off:3.1,cam:{x:0,y:.3,z:9.6,lx:0,ly:.1},step:0,spray:0,idle:1},
  {show:0},
- {show:1,rot:.45,off:-2.6,cam:{x:0,y:.55,z:8.4,lx:0,ly:.35},step:0,spray:1,cycle:1},
+ {show:1,rot:.45,off:-3.0,cam:{x:0,y:.55,z:8.4,lx:0,ly:.35},step:0,spray:1,cycle:1},
  {show:0},{show:0},{show:0},{show:0},{show:0},
- {show:1,rot:.35,off:-2.5,cam:{x:0,y:.3,z:9.2,lx:0,ly:.1},step:3,spray:1,idle:1}];
+ {show:1,rot:.35,off:-3.0,cam:{x:0,y:.3,z:9.2,lx:0,ly:.1},step:3,spray:1,idle:1}];
 let cycT=null;
 function set3d(i){
   const k=CAM[i];$('#box3d').classList.toggle('on',!!k.show&&!!B);
@@ -395,9 +396,9 @@ const FX={
   const v=$('#vapor');v.innerHTML='';clearInterval(vaporT);
   vaporT=setInterval(()=>{if(!slides[1].classList.contains('on'))return;const c=document.createElementNS('http://www.w3.org/2000/svg','circle');const x=110+Math.random()*160;c.setAttribute('cx',x);c.setAttribute('cy',200);c.setAttribute('r',4+Math.random()*6);v.appendChild(c);G.fromTo(c,{opacity:.9,y:0,x:0},{opacity:0,y:-160-Math.random()*80,x:(Math.random()-.5)*120,duration:1.8,ease:'power1.out',onComplete:()=>c.remove()})},120);
  },
- 2(s,tl){tl.from($$('.fm',s),{x:120,opacity:0,stagger:.18,duration:.8,ease:'power3.out'},.5).from($$('.pz',s),{scale:.6,opacity:0,stagger:.18,duration:.6,ease:'back.out(2)'},.8)},
+ 2(s,tl){tl.fromTo($$('.fm',s),{x:120,opacity:0},{x:0,opacity:1,stagger:.18,duration:.8,ease:'power3.out'},.5).fromTo($$('.pz',s),{scale:.6,opacity:0},{scale:1,opacity:1,stagger:.18,duration:.6,ease:'back.out(2)'},.8)},
  3(s,tl){$$('.arc',s).forEach((a,i)=>{const C=2*Math.PI*118;G.set(a,{attr:{'stroke-dasharray':C,'stroke-dashoffset':C}});tl.to(a,{attr:{'stroke-dashoffset':C*(1-a.dataset.p/100)},duration:1.6,ease:'power3.out'},.5+i*.2)});
-   tl.from($$('.ch',s),{x:80,opacity:0,stagger:.15,duration:.7,ease:'power3.out'},.8)},
+   tl.fromTo($$('.ch',s),{x:80,opacity:0},{x:0,opacity:1,stagger:.15,duration:.7,ease:'power3.out'},.8)},
  4(s,tl){
   const r=$('#route'),L=r.getTotalLength(),tr=$('#truck');
   G.set(r,{attr:{'stroke-dasharray':`${L} ${L}`,'stroke-dashoffset':L}});
@@ -413,7 +414,7 @@ const FX={
    tl.fromTo($('.badge',s),{scale:2.6,rotation:-12,opacity:0},{scale:1,rotation:-4,opacity:1,duration:.7,ease:'back.out(2.2)'},1.7)},
  6(s,tl){G.set('#needle',{svgOrigin:'460 470',rotation:0});tl.to('#needle',{rotation:135,duration:2.2,ease:'elastic.out(1,.45)'},.6)},
  7(s,tl){const l=$('#tline'),L=l.getTotalLength();G.set(l,{attr:{'stroke-dasharray':L,'stroke-dashoffset':L}});
-   tl.from($$('.coin',s),{y:-200,opacity:0,stagger:.2,duration:.8,ease:'bounce.out'},.4).to(l,{attr:{'stroke-dashoffset':0},duration:1.8,ease:'power2.inOut'},.6)
+   tl.fromTo($$('.coin',s),{y:-200,opacity:0},{y:0,opacity:1,stagger:.2,duration:.8,ease:'bounce.out'},.4).to(l,{attr:{'stroke-dashoffset':0},duration:1.8,ease:'power2.inOut'},.6)
      .from('#tarea',{opacity:0,duration:1},1.4).from('#tend',{scale:0,transformOrigin:'center center',duration:.6,ease:'back.out(3)'},2.3)},
  8(s,tl){tl.from($('.qr',s),{scale:0,rotation:-20,duration:.9,ease:'back.out(2)'},.9)}
 };
