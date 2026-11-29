@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le Dernier Pshit · Pitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap">
+<style>
+/* VOICE : un pitch de 4 minutes, nocturne et luxueux, qui fait « waouh » dès la première seconde.
+   IDEA : une keynote de lancement produit, la borne en 3D comme star sur scène.
+   PICTURE : la vraie borne 3D du site (modèle GLB) qui tourne, pulvérise et change d'écran selon la slide.
+   COLOUR and TYPE : nuit #0F0B1A, crème #F5EFE6, or #E2B64A ; Manrope 800 et Playfair italique.
+   LAYOUT : scène 16:9 fixe (1920 × 1080) mise à l'échelle, une idée par slide, gros chiffres animés. */
+:root{--night:#0F0B1A;--deep:#1A1430;--card:#251E40;--line:#2F2752;--cream:#F5EFE6;--muted:#C9C0E2;--dim:#9C93BA;--gold:#E2B64A;--pale:#F3D98B;--vio:#6B46C1;--lil:#A78BFA}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#07050D;overflow:hidden;color:var(--cream);font-family:Manrope,Arial,sans-serif}
+#view{position:fixed;inset:0;display:grid;place-items:center}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--night)}
+.sky{position:absolute;inset:0;overflow:hidden}
+.sky i{position:absolute;border-radius:50%;filter:blur(80px);opacity:.55}
+.sky .o1{width:900px;height:900px;left:-200px;top:-300px;background:#3B1F7A;animation:drift 18s ease-in-out infinite alternate}
+.sky .o2{width:800px;height:800px;right:-200px;bottom:-300px;background:#7A5A12;opacity:.35;animation:drift 22s ease-in-out infinite alternate-reverse}
+.sky .o3{width:600px;height:600px;left:40%;top:30%;background:#2A1A55;opacity:.4;animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(160px,90px) scale(1.15)}}
+#box3d{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+#box3d.on{opacity:1}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+#box3d .fallback3d{display:none}
+#box3d.no-webgl .fallback3d p{display:none}
+.sl{position:absolute;inset:0;padding:120px 128px 150px;display:flex;flex-direction:column;visibility:hidden}
+.sl.on{visibility:visible}
+.kick{font-size:24px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 22px}
+h1{font-size:190px;line-height:.95;letter-spacing:-.05em;font-weight:800;margin:0}
+h2{font-size:92px;line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:0}
+.it{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:500;color:var(--gold);letter-spacing:-.01em}
+.w{display:inline-block}
+.lead{font-size:36px;line-height:1.4;color:var(--muted);margin:30px 0 0;max-width:900px}
+.who{position:absolute;left:128px;bottom:56px;font-size:24px;color:var(--dim);display:flex;gap:14px;align-items:center}
+.who b{color:var(--cream)}
+.who .dot{width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.pg{position:absolute;right:128px;bottom:56px;font-size:24px;color:var(--dim)}
+/* couverture */
+.brand{display:flex;align-items:center;gap:16px;margin-bottom:44px;font-size:28px;font-weight:800;letter-spacing:.06em}
+.brand img{width:44px;height:52px}
+.team{display:flex;gap:40px;margin-top:auto}
+.team p{margin:0;font-size:24px;color:var(--dim);line-height:1.35}
+.team b{display:block;color:var(--cream);font-size:26px}
+/* problème */
+.p2{display:flex;gap:80px;align-items:center;margin-top:30px;flex:1}
+.giant{font-size:300px;line-height:.85;font-weight:800;letter-spacing:-.06em;color:var(--gold);margin:0}
+.giant small{font-size:.5em}
+.stmt{font-size:52px;line-height:1.15;font-weight:800;margin:24px 0 0;max-width:760px}
+.vial{width:520px;height:600px;flex:none;position:relative}
+.vial svg{width:520px;height:600px;overflow:visible}
+.pills{display:flex;gap:20px}
+.pill{flex:1;margin:0;padding:22px 28px;border-radius:22px;background:rgba(255,255,255,.06);font-size:28px;line-height:1.3;color:var(--muted);border:1px solid rgba(255,255,255,.08)}
+.pill b{color:var(--gold)}
+/* solution */
+.sol{margin-left:auto;width:960px;display:flex;flex-direction:column;flex:1}
+.fmts{display:flex;flex-direction:column;gap:16px;margin-top:auto}
+.fm{display:flex;align-items:center;gap:28px;padding:22px 30px;border-radius:26px;background:rgba(20,16,31,.72);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px)}
+.fm.star{border:2px solid var(--gold);box-shadow:0 0 60px rgba(226,182,74,.25)}
+.fm svg{width:70px;height:90px;flex:none}
+.fm .tx{flex:1}
+.fm .ml{margin:0 0 4px;font-size:26px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.fm .d{margin:0;font-size:24px;color:var(--muted)}
+.fm .pz{margin:0;font-size:60px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.scentname{position:absolute;left:250px;bottom:200px;width:600px;text-align:center}
+.scentname p{margin:0;font-size:24px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.scentname b{display:block;font-size:40px;margin-top:6px}
+/* cible */
+.c4{display:flex;gap:80px;margin-top:auto;align-items:flex-end}
+.rings{display:flex;gap:40px}
+.ring{width:280px}
+.rg{position:relative;width:280px;height:280px}
+.rg svg{width:280px;height:280px;transform:rotate(-90deg)}
+.rg b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;font-size:68px;letter-spacing:-.03em}
+.ring p{margin:22px 0 0;font-size:26px;line-height:1.35;color:var(--muted)}
+.chans{flex:1;display:flex;flex-direction:column;gap:18px}
+.chans .h{margin:0 0 6px;font-size:22px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.ch{display:flex;gap:22px;align-items:center;padding:20px 24px;border-radius:22px;background:var(--card)}
+.ico{width:66px;height:66px;border-radius:18px;background:var(--gold);display:grid;place-items:center;flex:none}
+.ico svg{width:36px;height:36px}
+.ch p{margin:0;font-size:30px;font-weight:800;line-height:1.2}
+.ch p span{display:block;font-size:24px;font-weight:600;color:var(--dim)}
+/* terrain */
+.t5{display:flex;gap:48px;margin-top:auto;align-items:flex-end}
+.map{position:relative;width:1040px;height:640px;flex:none;border-radius:40px;overflow:hidden;background:#1C1534}
+.map svg{position:absolute;inset:0;width:1040px;height:640px}
+.pin{position:absolute;font-size:26px;font-weight:800;white-space:nowrap;padding:8px 16px;border-radius:14px;background:rgba(15,11,26,.85);border:1px solid rgba(226,182,74,.4)}
+.ops{flex:1;display:flex;flex-direction:column;gap:18px}
+.op{display:flex;gap:20px;align-items:flex-start;padding:22px;border-radius:22px;background:var(--card)}
+.op p{margin:0;font-size:28px;line-height:1.3;color:var(--muted)}
+.op b{color:var(--cream)}
+/* modèle */
+.badge{position:absolute;right:128px;top:120px;margin:0;font-size:40px;font-weight:800;color:#14101F;background:var(--gold);padding:18px 34px;border-radius:999px;box-shadow:0 20px 60px rgba(226,182,74,.35)}
+.bars{display:flex;flex-direction:column;gap:40px;margin-top:auto}
+.bar{display:flex;align-items:center;gap:32px}
+.bar .y{width:200px;margin:0;font-size:24px;color:var(--dim)}
+.bar .y b{display:block;font-size:40px;color:var(--cream)}
+.track{width:1140px;height:100px;flex:none}
+.fill{height:100px;border-radius:26px;background:linear-gradient(90deg,var(--vio),var(--gold));display:flex;align-items:center;justify-content:flex-end;padding:0 28px;box-shadow:0 0 50px rgba(226,182,74,.18)}
+.fill p{margin:0;font-size:36px;font-weight:800;color:#14101F;white-space:nowrap}
+.bar .rn{margin:0;font-size:24px;color:var(--muted)}
+.bar .rn b{display:block;font-size:44px;color:var(--gold)}
+/* point mort */
+.g7{display:flex;gap:70px;align-items:flex-end;margin-top:auto}
+.gauge{position:relative;width:920px;height:520px;flex:none}
+.gauge svg{width:920px;height:520px;overflow:visible}
+.gl{position:absolute;margin:0;font-size:28px;font-weight:800}
+.nums{flex:1;display:flex;flex-direction:column;gap:18px}
+.nb{padding:26px 32px;border-radius:26px;background:var(--card)}
+.nb.win{background:var(--gold);color:#14101F}
+.nb b{display:block;font-size:130px;line-height:.95;letter-spacing:-.05em}
+.nb p{margin:8px 0 0;font-size:26px;color:var(--muted)}
+.nb.win p{color:#3A2C08}
+.safe{margin:4px 0 0;font-size:32px;color:var(--muted)}
+.safe b{color:var(--gold)}
+/* financement */
+.f8{display:flex;gap:56px;align-items:flex-end;margin-top:auto}
+.coins{display:flex;flex-direction:column;gap:16px;width:760px;flex:none}
+.coin{display:flex;align-items:center;gap:28px;padding:24px 32px;border-radius:24px;background:var(--card)}
+.coin b{width:280px;font-size:58px;letter-spacing:-.04em;color:var(--gold)}
+.coin p{margin:0;font-size:26px;line-height:1.3;color:var(--muted)}
+.coin.zero{background:var(--gold)}
+.coin.zero b{color:#14101F}
+.coin.zero p{color:#3A2C08}
+.tre{position:relative;flex:1;height:470px}
+.tre svg{width:860px;height:440px;overflow:visible}
+.tre .lbl{position:absolute;margin:0;font-size:22px;font-weight:700;color:var(--dim)}
+.tre .end{position:absolute;margin:0;font-size:52px;font-weight:800;color:var(--gold)}
+/* fin */
+.fin{margin-left:auto;width:1000px;display:flex;flex-direction:column;justify-content:center;flex:1}
+.scan{display:flex;gap:44px;align-items:center;margin-top:60px}
+.qr{position:relative;padding:22px;border-radius:32px;background:var(--cream);flex:none}
+.qr svg{display:block;width:300px;height:300px}
+.qr::after{content:"";position:absolute;inset:-6px;border-radius:38px;border:4px solid var(--gold);animation:ping 1.8s ease-out infinite}
+@keyframes ping{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.18)}}
+.scan p{margin:0;font-size:36px;line-height:1.35;color:var(--muted)}
+.scan p b{color:var(--cream)}
+/* barre de progression, aide, notes */
+#bar{position:absolute;left:0;bottom:0;height:6px;background:linear-gradient(90deg,var(--vio),var(--gold));width:0;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+#hint{position:fixed;right:18px;bottom:14px;font:600 13px Manrope,sans-serif;color:#8F86AD;opacity:.8;pointer-events:none}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:46vh;overflow:auto;background:rgba(10,8,18,.96);border-top:1px solid #2F2752;padding:18px 24px 22px;font:16px/1.55 Manrope,sans-serif;color:#E8E1F7;transform:translateY(102%);transition:transform .35s}
+#notes.on{transform:none}
+#notes .top{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+#notes .top b{font-size:20px;color:#E2B64A}
+#notes .clock{margin-left:auto;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+#notes .clock.late{color:#ff6b7a}
+#notes p{margin:0;max-width:110ch;font-size:18px}
+.nav{position:fixed;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#F5EFE6;font-size:24px;cursor:pointer;opacity:.0;transition:opacity .3s}
+body:hover .nav{opacity:.7}
+.nav:focus-visible{opacity:1;outline:2px solid #E2B64A}
+#prev{left:14px}#next{right:14px}
+@media (prefers-reduced-motion:reduce){.sky i,.qr::after{animation:none}}
+</style>
+</head>
+<body>
+<div id="view">
+<div id="stage">
+<div class="sky"><i class="o1"></i><i class="o2"></i><i class="o3"></i></div>
+<div id="box3d"><canvas id="gl"></canvas><div class="fallback3d"><p></p></div></div>
+
+<section class="sl" data-who="Aren" data-t="0:00 – 0:15">
+<div class="brand a"><img src="logo-mark.png" alt="">Le Dernier Pshit</div>
+<h1 class="split">Ton parfum, <br><span class="it">partout.</span></h1>
+<p class="lead a">Des bornes de parfum en libre-service, au cœur de Dijon.</p>
+<div class="team a">
+<p><b>Aren Ghazaryan</b>Stratégie</p><p><b>Anton Lika</b>Marketing</p><p><b>Chahyn El Abbouni</b>Supply chain</p><p><b>Clément Gence</b>Finance</p><p><b>Enzo Bonavita</b>Comptabilité</p>
+</div>
+</section>
+
+<section class="sl" data-who="Aren" data-t="0:15 – 0:45">
+<p class="kick a">Le problème</p>
+<div class="p2">
+<div style="flex:1">
+<p class="giant"><span class="cnt" data-to="60">60</span><small> %</small></p>
+<p class="stmt a">de nos répondants sentent leur parfum disparaître en <span class="it">moins de 4 heures.</span></p>
+</div>
+<div class="vial a">
+<svg viewBox="0 0 520 600" aria-label="Un flacon qui se vide pendant qu’une horloge passe de 8 h à midi">
+<defs><linearGradient id="liq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3D98B"/><stop offset="1" stop-color="#B88A2B"/></linearGradient><clipPath id="vc"><rect x="70" y="190" width="240" height="370" rx="44"/></clipPath></defs>
+<rect x="150" y="80" width="80" height="60" rx="10" fill="#E2B64A"/><rect x="165" y="140" width="50" height="50" fill="#3A3160"/>
+<rect x="70" y="190" width="240" height="370" rx="44" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.35)" stroke-width="4"/>
+<g clip-path="url(#vc)"><rect id="liquid" x="70" y="230" width="240" height="330" fill="url(#liq)"/></g>
+<g id="vapor" fill="#F3D98B"></g>
+<circle cx="420" cy="140" r="86" fill="#1A1430" stroke="#E2B64A" stroke-width="6"/>
+<line id="hourH" x1="420" y1="140" x2="420" y2="96" stroke="#F5EFE6" stroke-width="9" stroke-linecap="round"/>
+<line id="hand" x1="420" y1="140" x2="420" y2="76" stroke="#E2B64A" stroke-width="6" stroke-linecap="round"/>
+<circle cx="420" cy="140" r="9" fill="#F5EFE6"/>
+</svg>
+<p id="clock" style="position:absolute;left:330px;top:240px;width:180px;text-align:center;margin:0;font-size:40px;font-weight:800">8 h</p>
+</div>
+</div>
+<div class="pills">
+<p class="pill a"><b>74 %</b> ont envie de se reparfumer dans la journée</p>
+<p class="pill a"><b>40 %</b> ne font rien : un flacon en verre est lourd, fragile et cher</p>
+</div>
+</section>
+
+<section class="sl" data-who="Anton" data-t="0:45 – 1:10">
+<div class="sol">
+<p class="kick a">Notre réponse</p>
+<h2 class="split">Une borne. Neuf parfums. <br><span class="it">Un pshit dès 1 €.</span></h2>
+<div class="fmts">
+<div class="fm a"><svg viewBox="0 0 70 90"><path d="M35 8 C55 38 62 52 62 62 A27 27 0 0 1 8 62 C8 52 15 38 35 8Z" fill="#E2B64A"/></svg><div class="tx"><p class="ml">Le Pshit · 0,1 ml</p><p class="d">Une pulvérisation, zéro contact</p></div><p class="pz">1–3 €</p></div>
+<div class="fm star a"><svg viewBox="0 0 70 90"><rect x="21" y="34" width="28" height="50" rx="8" fill="#E2B64A"/><rect x="30" y="22" width="10" height="13" fill="#E2B64A"/><rect x="26" y="12" width="18" height="11" rx="3" fill="#F3D98B"/></svg><div class="tx"><p class="ml">Petit flacon · 3 ml</p><p class="d">Le préféré : 58 % des répondants</p></div><p class="pz">3–20 €</p></div>
+<div class="fm a"><svg viewBox="0 0 70 90"><rect x="13" y="30" width="44" height="58" rx="10" fill="#E2B64A"/><rect x="28" y="16" width="14" height="15" fill="#E2B64A"/><rect x="22" y="4" width="26" height="13" rx="3" fill="#F3D98B"/></svg><div class="tx"><p class="ml">Moyen flacon · 5 ml</p><p class="d">Pour tester avant d’acheter</p></div><p class="pz">5–30 €</p></div>
+</div>
+</div>
+<div class="scentname a"><p id="sg">Discount</p><b id="sn">Lattafa · Yara EDP</b></div>
+</section>
+
+<section class="sl" data-who="Anton" data-t="1:10 – 1:35">
+<p class="kick a">La cible et la communication</p>
+<h2 class="split">Les 18-24 ans, <span class="it">là où ils sortent.</span></h2>
+<div class="c4">
+<div class="rings">
+<div class="ring a"><div class="rg"><svg viewBox="0 0 280 280"><circle cx="140" cy="140" r="118" fill="none" stroke="#2F2752" stroke-width="24"/><circle class="arc" data-p="47" cx="140" cy="140" r="118" fill="none" stroke="#E2B64A" stroke-width="24" stroke-linecap="round"/></svg><b><span class="cnt" data-to="47">47</span> %</b></div><p>ont 18 à 24 ans, et 63 % sont des femmes</p></div>
+<div class="ring a"><div class="rg"><svg viewBox="0 0 280 280"><circle cx="140" cy="140" r="118" fill="none" stroke="#2F2752" stroke-width="24"/><circle class="arc" data-p="90" cx="140" cy="140" r="118" fill="none" stroke="#E2B64A" stroke-width="24" stroke-linecap="round"/></svg><b><span class="cnt" data-to="90">90</span> %</b></div><p>veulent emporter un flacon</p></div>
+<div class="ring a"><div class="rg"><svg viewBox="0 0 280 280"><circle cx="140" cy="140" r="118" fill="none" stroke="#2F2752" stroke-width="24"/><circle class="arc" data-p="72" cx="140" cy="140" r="118" fill="none" stroke="#E2B64A" stroke-width="24" stroke-linecap="round"/></svg><b><span class="cnt" data-to="72">72</span> %</b></div><p>font d’abord confiance à l’hygiène</p></div>
+</div>
+<div class="chans">
+<p class="h a">Comment on les touche</p>
+<div class="ch a"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#14101F" stroke-width="2.4" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-5.5"/></svg></div><p>Micro-influenceurs dijonnais<span>payés en produits</span></p></div>
+<div class="ch a"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#14101F" stroke-width="2.4" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></div><p>Soirées BDE et campus<span>bornes temporaires</span></p></div>
+<div class="ch a"><div class="ico"><svg viewBox="0 0 24 24" fill="#14101F"><path d="M12 2l3 7 7 .6-5.3 4.6 1.6 7.1L12 17.6 5.7 21.3l1.6-7.1L2 9.6 9 9z"/></svg></div><p>Golden Coast Festival<span>75 000 festivaliers</span></p></div>
+</div>
+</div>
+</section>
+
+<section class="sl" data-who="Chahyn" data-t="1:35 – 2:20">
+<p class="kick a">Sur le terrain</p>
+<h2 class="split">Trois bornes à Dijon, <span class="it">dès janvier 2027.</span></h2>
+<div class="t5">
+<div class="map a">
+<svg viewBox="0 0 1040 640" aria-label="Carte stylisée de Dijon avec trois bornes et la tournée de réassort">
+<g fill="none" stroke="#2A2248" stroke-linecap="round">
+<path d="M0 480 C 260 440 520 430 1040 370" stroke-width="16"/><path d="M90 0 C 170 210 230 430 310 640" stroke-width="12"/><path d="M430 0 C 460 210 510 430 530 640" stroke-width="10"/><path d="M0 210 C 310 240 620 250 1040 190" stroke-width="12"/><path d="M660 640 C 720 430 780 270 930 0" stroke-width="10"/><path d="M0 340 C 210 330 430 310 1040 310" stroke-width="8"/>
+</g>
+<path d="M0 575 C 210 535 370 615 580 575 C 790 535 890 605 1040 575" fill="none" stroke="#2D3E78" stroke-width="24" stroke-linecap="round"/>
+<path id="route" d="M150 555 C 225 495 300 465 340 410 C 410 360 495 330 575 310 C 680 270 760 180 850 135" fill="none" stroke="#A78BFA" stroke-width="8" stroke-linecap="round" stroke-dasharray="6 18"/>
+<rect x="128" y="533" width="44" height="44" rx="10" fill="#F5EFE6"/>
+<g class="pins"><circle class="rip" cx="340" cy="410" r="18"/><circle class="rip" cx="575" cy="310" r="18"/><circle class="rip" cx="850" cy="135" r="18"/></g>
+<g class="pindots"><circle cx="340" cy="410" r="18" fill="#E2B64A" stroke="#14101F" stroke-width="6"/><circle cx="575" cy="310" r="18" fill="#E2B64A" stroke="#14101F" stroke-width="6"/><circle cx="850" cy="135" r="18" fill="#E2B64A" stroke="#14101F" stroke-width="6"/></g>
+<g id="truck"><circle r="16" fill="#F5EFE6" stroke="#6B46C1" stroke-width="6"/></g>
+</svg>
+<p class="pin" style="left:372px;top:372px">Salsapelpa</p>
+<p class="pin" style="left:606px;top:272px">Place Darcy</p>
+<p class="pin" style="left:630px;top:100px">Toison d’Or</p>
+<p class="pin" style="left:190px;top:520px;border-color:rgba(245,239,230,.4)">Stock des associés</p>
+</div>
+<div class="ops">
+<div class="op a"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#14101F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><p><b>Sous 20 % de stock</b>, la borne connectée lance la tournée de réassort.</p></div>
+<div class="op a"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#14101F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><p><b>Flacons scellés</b>, remplis par un pro certifié ISO 22716.</p></div>
+<div class="op a"><div class="ico"><svg viewBox="0 0 24 24" fill="#14101F"><path d="M12 2l3 7 7 .6-5.3 4.6 1.6 7.1L12 17.6 5.7 21.3l1.6-7.1L2 9.6 9 9z"/></svg></div><p><b>Les seuls</b> à vendre à emporter, face à Perfumatic et Mikalya.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sl" data-who="Clément" data-t="2:20 – 2:45">
+<p class="kick a">Le modèle économique</p>
+<h2 class="split">Rentable <span class="it">dès la première année.</span></h2>
+<p class="badge">× 4,2 en trois ans</p>
+<div class="bars">
+<div class="bar a"><p class="y"><b>2027</b>3 bornes</p><div class="track"><div class="fill" data-w="292"><p>57 510 €</p></div></div><p class="rn"><b>+<span class="cnt" data-to="11272">11 272</span> €</b>résultat net</p></div>
+<div class="bar a"><p class="y"><b>2028</b>6 bornes</p><div class="track"><div class="fill" data-w="596"><p>127 800 €</p></div></div><p class="rn"><b>+<span class="cnt" data-to="28414">28 414</span> €</b>résultat net</p></div>
+<div class="bar a"><p class="y"><b>2029</b>10 bornes</p><div class="track"><div class="fill" data-w="1140"><p>244 418 €</p></div></div><p class="rn"><b>+<span class="cnt" data-to="50236">50 236</span> €</b>résultat net</p></div>
+</div>
+</section>
+
+<section class="sl" data-who="Clément" data-t="2:45 – 3:10">
+<p class="kick a">Le point mort</p>
+<h2 class="split">Une borne coûte 5 200 €. <br><span class="it">Elle est vite rentable.</span></h2>
+<div class="g7">
+<div class="gauge a">
+<svg viewBox="0 0 920 520" aria-label="Jauge : point mort à 204 ventes par mois, 300 prévues">
+<path d="M70 470 A390 390 0 0 1 850 470" fill="none" stroke="#2F2752" stroke-width="60" stroke-linecap="round"/>
+<path id="gz1" d="M70 470 A390 390 0 0 1 850 470" fill="none" stroke="#6B46C1" stroke-width="60" stroke-linecap="round" pathLength="400" stroke-dasharray="204 400" opacity=".7"/>
+<path id="gz2" d="M70 470 A390 390 0 0 1 850 470" fill="none" stroke="#E2B64A" stroke-width="60" pathLength="400" stroke-dasharray="0 204 196 400"/>
+<line x1="460" y1="470" x2="460" y2="40" stroke="#F5EFE6" stroke-width="8" style="transform-origin:460px 470px;transform:rotate(1.8deg)"/>
+<g id="needle"><line x1="460" y1="470" x2="140" y2="470" stroke="#F5EFE6" stroke-width="16" stroke-linecap="round"/></g>
+<circle cx="460" cy="470" r="34" fill="#F5EFE6"/>
+</svg>
+<p class="gl" style="left:400px;top:-36px">Point mort</p>
+<p class="gl" style="left:40px;top:500px;color:#9C93BA">0</p>
+<p class="gl" style="left:820px;top:500px;color:#9C93BA">400</p>
+</div>
+<div class="nums">
+<div class="nb a"><b class="cnt" data-to="204">204</b><p>ventes par mois et par borne pour être rentable</p></div>
+<div class="nb win a"><b class="cnt" data-to="300">300</b><p>ventes prévues dès la première année</p></div>
+<p class="safe a">Marge de sécurité : <b>32 %</b></p>
+</div>
+</div>
+</section>
+
+<section class="sl" data-who="Enzo" data-t="3:10 – 3:35">
+<p class="kick a">Le financement</p>
+<h2 class="split">Zéro emprunt. <span class="it">Trésorerie positive <br>chaque mois.</span></h2>
+<div class="f8">
+<div class="coins">
+<div class="coin a"><b><span class="cnt" data-to="25000">25 000</span> €</b><p>de capital : 5 associés × 5 000 €</p></div>
+<div class="coin a"><b><span class="cnt" data-to="5000">5 000</span> €</b><p>de subvention ou sponsoring, années 1 et 2</p></div>
+<div class="coin zero a"><b>0 €</b><p>d’emprunt bancaire</p></div>
+</div>
+<div class="tre">
+<svg viewBox="0 0 860 440" aria-label="Trésorerie : 11 457 € au plus bas en janvier 2027, 22 137 € fin 2027, 39 172 € fin 2028, 77 799 € fin 2029">
+<defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2B64A" stop-opacity=".5"/><stop offset="1" stop-color="#E2B64A" stop-opacity="0"/></linearGradient></defs>
+<line x1="0" y1="400" x2="860" y2="400" stroke="#3A3160" stroke-width="3"/>
+<path id="tarea" d="M30 358 C 130 350 170 330 268 326 S 470 290 518 266 S 720 180 820 60 L820 400 L30 400Z" fill="url(#tg)"/>
+<path id="tline" d="M30 358 C 130 350 170 330 268 326 S 470 290 518 266 S 720 180 820 60" fill="none" stroke="#E2B64A" stroke-width="9" stroke-linecap="round"/>
+<circle cx="30" cy="358" r="10" fill="#F5EFE6"/><circle cx="268" cy="326" r="10" fill="#F5EFE6"/><circle cx="518" cy="266" r="10" fill="#F5EFE6"/>
+<circle id="tend" cx="820" cy="60" r="18" fill="#E2B64A" stroke="#F5EFE6" stroke-width="6"/>
+</svg>
+<p class="end" style="left:460px;top:0">+<span class="cnt" data-to="77799">77 799</span> €</p>
+<p class="lbl" style="left:0;top:420px">Janv. 2027</p><p class="lbl" style="left:228px;top:420px">Fin 2027</p><p class="lbl" style="left:478px;top:420px">Fin 2028</p><p class="lbl" style="left:770px;top:420px">Fin 2029</p>
+</div>
+</div>
+</section>
+
+<section class="sl" data-who="Enzo" data-t="3:35 – 4:00">
+<div class="fin">
+<p class="kick a">À vous de jouer</p>
+<h1 class="split">Ton parfum, <br><span class="it">partout.</span></h1>
+<div class="scan a">
+<div class="qr"><svg viewBox="0 0 37 37" width="300" height="300" aria-label="QR code vers le site Le Dernier Pshit" shape-rendering="crispEdges"><rect width="37" height="37" fill="#F5EFE6"/><path d="M2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM23 2h1v1h-1zM24 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM31 2h1v1h-1zM32 2h1v1h-1zM33 2h1v1h-1zM34 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM19 3h1v1h-1zM21 3h1v1h-1zM24 3h1v1h-1zM28 3h1v1h-1zM34 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM34 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM23 5h1v1h-1zM24 5h1v1h-1zM25 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM31 5h1v1h-1zM32 5h1v1h-1zM34 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM34 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM25 7h1v1h-1zM28 7h1v1h-1zM34 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM31 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM11 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM26 9h1v1h-1zM2 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM19 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM25 10h1v1h-1zM27 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM33 10h1v1h-1zM34 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM25 11h1v1h-1zM30 11h1v1h-1zM31 11h1v1h-1zM32 11h1v1h-1zM2 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM30 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM33 12h1v1h-1zM34 12h1v1h-1zM3 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM16 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM29 13h1v1h-1zM32 13h1v1h-1zM2 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM29 14h1v1h-1zM34 14h1v1h-1zM5 15h1v1h-1zM6 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM13 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM25 15h1v1h-1zM27 15h1v1h-1zM29 15h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM20 16h1v1h-1zM23 16h1v1h-1zM26 16h1v1h-1zM28 16h1v1h-1zM30 16h1v1h-1zM32 16h1v1h-1zM3 17h1v1h-1zM6 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM21 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM31 17h1v1h-1zM32 17h1v1h-1zM34 17h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM16 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM4 19h1v1h-1zM6 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM28 19h1v1h-1zM30 19h1v1h-1zM32 19h1v1h-1zM33 19h1v1h-1zM34 19h1v1h-1zM2 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM11 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM25 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM32 20h1v1h-1zM34 20h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM6 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM26 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM32 21h1v1h-1zM34 21h1v1h-1zM2 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM11 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM17 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM23 22h1v1h-1zM26 22h1v1h-1zM29 22h1v1h-1zM31 22h1v1h-1zM33 22h1v1h-1zM34 22h1v1h-1zM2 23h1v1h-1zM3 23h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM9 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM27 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM31 23h1v1h-1zM32 23h1v1h-1zM2 24h1v1h-1zM4 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM30 24h1v1h-1zM32 24h1v1h-1zM33 24h1v1h-1zM34 24h1v1h-1zM2 25h1v1h-1zM5 25h1v1h-1zM6 25h1v1h-1zM11 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM24 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM32 25h1v1h-1zM34 25h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM26 27h1v1h-1zM30 27h1v1h-1zM32 27h1v1h-1zM33 27h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM14 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM32 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM11 29h1v1h-1zM14 29h1v1h-1zM16 29h1v1h-1zM18 29h1v1h-1zM21 29h1v1h-1zM22 29h1v1h-1zM25 29h1v1h-1zM26 29h1v1h-1zM30 29h1v1h-1zM31 29h1v1h-1zM32 29h1v1h-1zM33 29h1v1h-1zM2 30h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM11 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1zM16 30h1v1h-1zM19 30h1v1h-1zM20 30h1v1h-1zM22 30h1v1h-1zM23 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM33 30h1v1h-1zM34 30h1v1h-1zM2 31h1v1h-1zM4 31h1v1h-1zM5 31h1v1h-1zM6 31h1v1h-1zM8 31h1v1h-1zM10 31h1v1h-1zM11 31h1v1h-1zM12 31h1v1h-1zM13 31h1v1h-1zM14 31h1v1h-1zM15 31h1v1h-1zM19 31h1v1h-1zM22 31h1v1h-1zM25 31h1v1h-1zM26 31h1v1h-1zM27 31h1v1h-1zM29 31h1v1h-1zM31 31h1v1h-1zM32 31h1v1h-1zM34 31h1v1h-1zM2 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM15 32h1v1h-1zM16 32h1v1h-1zM18 32h1v1h-1zM20 32h1v1h-1zM22 32h1v1h-1zM23 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM27 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM33 32h1v1h-1zM34 32h1v1h-1zM2 33h1v1h-1zM8 33h1v1h-1zM11 33h1v1h-1zM12 33h1v1h-1zM13 33h1v1h-1zM14 33h1v1h-1zM16 33h1v1h-1zM17 33h1v1h-1zM18 33h1v1h-1zM24 33h1v1h-1zM25 33h1v1h-1zM27 33h1v1h-1zM28 33h1v1h-1zM29 33h1v1h-1zM30 33h1v1h-1zM32 33h1v1h-1zM33 33h1v1h-1zM34 33h1v1h-1zM2 34h1v1h-1zM3 34h1v1h-1zM4 34h1v1h-1zM5 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM11 34h1v1h-1zM12 34h1v1h-1zM14 34h1v1h-1zM19 34h1v1h-1zM25 34h1v1h-1zM26 34h1v1h-1zM27 34h1v1h-1zM29 34h1v1h-1zM30 34h1v1h-1z" fill="#14101F"/></svg></div>
+<p><b>Scannez :</b> essayez la borne, choisissez votre parfum et trouvez la borne la plus proche.</p>
+</div>
+</div>
+</section>
+
+<div class="who"><span class="dot"></span><span id="whoName"></span></div>
+<p class="pg" id="pg"></p>
+<div id="bar"></div>
+</div>
+</div>
+<button class="nav" id="prev" aria-label="Slide précédente">‹</button>
+<button class="nav" id="next" aria-label="Slide suivante">›</button>
+<p id="hint">← → pour avancer · F plein écran · N notes et chrono</p>
+<div id="notes" aria-live="polite"><div class="top"><b id="nWho"></b><span id="nT"></span><span class="clock" id="nClock">0:00 / 4:00</span></div><p id="nTxt"></p></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="GLTFLoader.js"></script>
+<script src="borne3d.js"></script>
+<script>
+{
+const NOTES=[{"who": "Aren", "t": "0:00 – 0:15", "txt": "[Avant de parler : faire un « pshit » dans l’air avec un petit flacon, ou mimer le geste.] « Levez la main si votre parfum du matin a déjà disparu avant midi. (pause, regarder la salle) Vous êtes nombreux. Nous sommes Le Dernier Pshit : cinq étudiants qui ont décidé de régler ce problème. »"}, {"who": "Aren", "t": "0:15 – 0:45", "txt": "« Dans notre questionnaire, 60 % des répondants disent que leur parfum tient moins de 4 heures : on se parfume à 8 heures, et à midi, il n’y a plus rien. Pourtant, 74 % ont envie de se reparfumer dans la journée, et 40 % ne font rien, parce qu’un flacon en verre, c’est lourd, fragile et cher, et que les testeurs ne sont qu’en parfumerie. Anton va vous présenter notre solution. »"}, {"who": "Anton", "t": "0:45 – 1:10", "txt": "« Notre solution : une borne en libre-service, avec neuf parfums de marque répartis en trois gammes, Discount, Standard et Premium. On choisit sur l’écran tactile, on paie sans contact, et la borne pulvérise 0,1 ml, sans aucun contact avec la buse. Un pshit coûte de 1 à 3 euros. Et, nouveauté en France : on peut emporter un petit flacon de 3 ml dès 3 euros, le format préféré de nos répondants. »"}, {"who": "Anton", "t": "1:10 – 1:35", "txt": "« Notre cible, ce sont les 18-24 ans : près de la moitié de nos répondants, avec une majorité de femmes. 90 % veulent pouvoir emporter un flacon, et leur premier critère de confiance, c’est l’hygiène. Pour les toucher, on va là où ils sont : des micro-influenceurs dijonnais, payés en produits, les soirées BDE, et le Golden Coast, le plus grand festival de rap de France, 75 000 personnes aux portes de Dijon. Chahyn, comment ça se passe sur le terrain ? »"}, {"who": "Chahyn", "t": "1:35 – 2:20", "txt": "« Concrètement, nous lançons trois bornes en janvier 2027 : au Salsapelpa, place Darcy et à la Toison d’Or, là où nos répondants veulent nous trouver. Chaque borne est connectée : dès qu’un parfum passe sous 20 % de stock, une tournée de réassort se déclenche, deux à trois fois par mois, sans entrepôt. Les flacons sont remplis par un professionnel certifié ISO 22716, comme l’exige la réglementation cosmétique : ils sont scellés et traçables. Une borne qui n’est pas rentable après trois mois est déplacée. Enfin, Perfumatic et Mikalya vendent déjà des pulvérisations, mais nous sommes les seuls à proposer des formats à emporter. Clément, est-ce que c’est rentable ? »"}, {"who": "Clément", "t": "2:20 – 2:45", "txt": "« Oui. Avec 3 bornes la première année, puis 6, puis 10, notre chiffre d’affaires est multiplié par quatre : de 57 000 à 244 000 euros en trois ans. Et le résultat net est positif dès la première année : 11 000 euros, puis 28 000, puis 50 000 euros. Notre modèle repose sur une forte marge par vente et sur des bornes qui tournent sans vendeur à payer. »"}, {"who": "Clément", "t": "2:45 – 3:10", "txt": "« Une borne installée nous coûte 5 200 euros. Elle devient rentable à partir d’environ 204 ventes par mois. Or nous en prévoyons 300 dès la première année. Cela nous laisse une marge de sécurité de 32 % : même si les ventes sont plus faibles que prévu, le projet reste rentable. Enzo, comment finance-t-on tout ça ? »"}, {"who": "Enzo", "t": "3:10 – 3:35", "txt": "« Sans aucun emprunt. Les cinq associés apportent 25 000 euros de capital, complétés par 5 000 euros de subvention ou de sponsoring les deux premières années. Ça suffit pour acheter les trois premières bornes et le stock. Notre trésorerie reste positive tous les mois, et atteint près de 78 000 euros fin 2029. »"}, {"who": "Enzo", "t": "3:35 – 4:00", "txt": "« Le Dernier Pshit, c’est un geste du quotidien rendu simple, rapide et accessible, avec un projet rentable dès la première année. Et vous pouvez l’essayer tout de suite : scannez ce QR code, choisissez votre parfum et trouvez la borne la plus proche. » [Les cinq ensemble :] « Ton parfum, partout. Merci ! »"}];
+const SCENTS=[{"marque": "Lattafa", "nom": "Yara EDP", "c": "#e58fb0", "g": "Discount"}, {"marque": "Davidoff", "nom": "Cool Water Woman EDT", "c": "#2f8fd0", "g": "Discount"}, {"marque": "Antonio Banderas", "nom": "Blue Seduction for Women EDT", "c": "#2a5fb5", "g": "Discount"}, {"marque": "Azzaro", "nom": "Wanted EDT", "c": "#d97a2b", "g": "Standard"}, {"marque": "Yves Saint Laurent", "nom": "Libre EDP", "c": "#8a4fd0", "g": "Standard"}, {"marque": "Paco Rabanne", "nom": "Invictus EDT", "c": "#3aa7a0", "g": "Standard"}, {"marque": "Parfums de Marly", "nom": "Layton EDP", "c": "#c43d3d", "g": "Premium"}, {"marque": "Nishane", "nom": "Hacivat EDP", "c": "#7ba03b", "g": "Premium"}, {"marque": "Byredo", "nom": "Gypsy Water EDP", "c": "#c9a24a", "g": "Premium"}];
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const stage=$('#stage'),slides=$$('.sl'),N=slides.length,G=window.gsap;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* mise à l'échelle de la scène 1920 × 1080 */
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(${-960*s}px,${-540*s}px) scale(${s})`;if(B)B.resize()}
+/* mots du titre découpés pour l'animation */
+$$('.split').forEach(h=>{h.innerHTML=h.innerHTML.replace(/(<[^>]+>)|([^<\s]+)/g,(m,tag,word)=>tag?tag:`<span class="w">${word}</span>`)});
+/* borne 3D */
+const state={scent:0};let B=null;
+try{if(window.THREE&&window.PshitBorne){B=window.PshitBorne.create($('#gl'),$('#box3d'),{rot:-.4},{scents:SCENTS,state});if(B){B.wide=true;B.resize()}}}catch(e){B=null}
+if(!B)$('#box3d').classList.add('no-webgl');
+const CAM=[
+ {show:1,rot:-.55,off:2.3,cam:{x:0,y:.3,z:9.6,lx:0,ly:.1},step:0,spray:0,idle:1},
+ {show:0},
+ {show:1,rot:.45,off:-2.6,cam:{x:0,y:.55,z:8.4,lx:0,ly:.35},step:0,spray:1,cycle:1},
+ {show:0},{show:0},{show:0},{show:0},{show:0},
+ {show:1,rot:.35,off:-2.5,cam:{x:0,y:.3,z:9.2,lx:0,ly:.1},step:3,spray:1,idle:1}];
+let cycT=null;
+function set3d(i){
+  const k=CAM[i];$('#box3d').classList.toggle('on',!!k.show&&!!B);
+  clearInterval(cycT);if(!B||!k.show){if(B)B.spray=false;return}
+  B.idle=!!k.idle;B.setStep(k.step);B.spray=!!k.spray;B.sprayT=0;
+  const t=reduce?0:1.6;
+  if(G){G.to(B,{rot:k.rot,off:k.off,duration:t,ease:'power3.inOut',overwrite:true});G.to(B.cam,{...k.cam,duration:t,ease:'power3.inOut',overwrite:true})}else{Object.assign(B,{rot:k.rot,off:k.off});Object.assign(B.cam,k.cam)}
+  if(k.cycle){let c=0;const paint=()=>{const s=SCENTS[c];$('#sn').textContent=s.marque+' · '+s.nom;$('#sg').textContent=s.g;state.scent=c;B.redraw()};paint();cycT=setInterval(()=>{c=(c+1)%SCENTS.length;paint()},1400)}
+  else{state.scent=0;B.redraw()}
+}
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(B){B.tick(dt)}requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+/* compteurs */
+const fr=n=>Math.round(n).toLocaleString('fr-FR').replace(/ /g,' ');
+function count(el,d=1.6,delay=0){const to=+el.dataset.to;if(!G||reduce){el.textContent=fr(to);return}const o={v:0};el.textContent='0';G.to(o,{v:to,duration:d,delay,ease:'power3.out',onUpdate:()=>el.textContent=fr(o.v)})}
+/* animations propres à chaque slide */
+let truckAnim=null,vaporT=null;
+const FX={
+ 0(s,tl){},
+ 1(s,tl){
+  const liq=$('#liquid'),hand=$('#hand'),clk=$('#clock');
+  G.set(liq,{attr:{y:230,height:330}});G.set(hand,{svgOrigin:'420 140',rotation:0});G.set('#hourH',{svgOrigin:'420 140',rotation:240});clk.textContent='8 h';
+  const o={h:8};
+  tl.to(hand,{rotation:1440,duration:3.2,ease:'power1.inOut'},.6).to('#hourH',{rotation:360,duration:3.2,ease:'power1.inOut'},.6)
+    .to(liq,{attr:{y:520,height:40},duration:3.2,ease:'power1.inOut'},.6)
+    .to(o,{h:12,duration:3.2,ease:'power1.inOut',onUpdate:()=>clk.textContent=Math.floor(o.h)+' h',onComplete:()=>clk.textContent='Midi'},.6);
+  const v=$('#vapor');v.innerHTML='';clearInterval(vaporT);
+  vaporT=setInterval(()=>{if(!slides[1].classList.contains('on'))return;const c=document.createElementNS('http://www.w3.org/2000/svg','circle');const x=110+Math.random()*160;c.setAttribute('cx',x);c.setAttribute('cy',200);c.setAttribute('r',4+Math.random()*6);v.appendChild(c);G.fromTo(c,{opacity:.9,y:0,x:0},{opacity:0,y:-160-Math.random()*80,x:(Math.random()-.5)*120,duration:1.8,ease:'power1.out',onComplete:()=>c.remove()})},120);
+ },
+ 2(s,tl){tl.from($$('.fm',s),{x:120,opacity:0,stagger:.18,duration:.8,ease:'power3.out'},.5).from($$('.pz',s),{scale:.6,opacity:0,stagger:.18,duration:.6,ease:'back.out(2)'},.8)},
+ 3(s,tl){$$('.arc',s).forEach((a,i)=>{const C=2*Math.PI*118;G.set(a,{attr:{'stroke-dasharray':C,'stroke-dashoffset':C}});tl.to(a,{attr:{'stroke-dashoffset':C*(1-a.dataset.p/100)},duration:1.6,ease:'power3.out'},.5+i*.2)});
+   tl.from($$('.ch',s),{x:80,opacity:0,stagger:.15,duration:.7,ease:'power3.out'},.8)},
+ 4(s,tl){
+  const r=$('#route'),L=r.getTotalLength(),tr=$('#truck');
+  G.set(r,{attr:{'stroke-dasharray':`${L} ${L}`,'stroke-dashoffset':L}});
+  tl.to(r,{attr:{'stroke-dashoffset':0},duration:1.8,ease:'power2.inOut'},.5)
+    .set(r,{attr:{'stroke-dasharray':'6 18','stroke-dashoffset':0}})
+    .from($$('.pindots circle',s),{scale:0,transformOrigin:'center center',stagger:.25,duration:.6,ease:'back.out(3)'},.7)
+    .from($$('.pin',s),{y:20,opacity:0,stagger:.2,duration:.5},1);
+  if(truckAnim)truckAnim.kill();const o={t:0};
+  truckAnim=G.to(o,{t:1,duration:6,repeat:-1,ease:'none',delay:1.6,onUpdate:()=>{const p=r.getPointAtLength(o.t*L);tr.setAttribute('transform',`translate(${p.x},${p.y})`)}});
+  const p0=r.getPointAtLength(0);tr.setAttribute('transform',`translate(${p0.x},${p0.y})`);
+ },
+ 5(s,tl){$$('.fill',s).forEach((f,i)=>{G.set(f,{width:0});tl.to(f,{width:+f.dataset.w,duration:1.3,ease:'power3.out'},.5+i*.2)});
+   tl.fromTo($('.badge',s),{scale:2.6,rotation:-12,opacity:0},{scale:1,rotation:-4,opacity:1,duration:.7,ease:'back.out(2.2)'},1.7)},
+ 6(s,tl){G.set('#needle',{svgOrigin:'460 470',rotation:0});tl.to('#needle',{rotation:135,duration:2.2,ease:'elastic.out(1,.45)'},.6)},
+ 7(s,tl){const l=$('#tline'),L=l.getTotalLength();G.set(l,{attr:{'stroke-dasharray':L,'stroke-dashoffset':L}});
+   tl.from($$('.coin',s),{y:-200,opacity:0,stagger:.2,duration:.8,ease:'bounce.out'},.4).to(l,{attr:{'stroke-dashoffset':0},duration:1.8,ease:'power2.inOut'},.6)
+     .from('#tarea',{opacity:0,duration:1},1.4).from('#tend',{scale:0,transformOrigin:'center center',duration:.6,ease:'back.out(3)'},2.3)},
+ 8(s,tl){tl.from($('.qr',s),{scale:0,rotation:-20,duration:.9,ease:'back.out(2)'},.9)}
+};
+/* navigation */
+let cur=-1,t0=null,clockT=null;
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));if(i===cur)return;
+  const prev=slides[cur];if(prev){prev.classList.remove('on')}
+  cur=i;const s=slides[i];s.classList.add('on');
+  try{location.hash='s'+(i+1)}catch(e){}
+  $('#whoName').innerHTML=`<b>${s.dataset.who}</b> · ${s.dataset.t}`;$('#pg').textContent=String(i+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');
+  $('#bar').style.width=((i+1)/N*100)+'%';
+  const n=NOTES[i];$('#nWho').textContent=n.who;$('#nT').textContent=n.t;$('#nTxt').textContent=n.txt;
+  set3d(i);
+  if(i>0&&t0===null){t0=performance.now();clockT=setInterval(tick,500)}
+  if(!G||reduce){$$('.cnt',s).forEach(c=>c.textContent=fr(+c.dataset.to));$$('.fill',s).forEach(f=>f.style.width=f.dataset.w+'px');$$('.arc',s).forEach(a=>{const C=2*Math.PI*118;a.setAttribute('stroke-dasharray',C);a.setAttribute('stroke-dashoffset',C*(1-a.dataset.p/100))});const nd=document.getElementById('needle');if(i===6&&nd)nd.setAttribute('transform','rotate(135 460 470)');return}
+  const tl=G.timeline();
+  tl.fromTo($$('.a, .kick',s),{y:40,opacity:0},{y:0,opacity:1,stagger:.09,duration:.8,ease:'power3.out',clearProps:'transform'},0)
+    .fromTo($$('.split .w',s),{yPercent:110,opacity:0,rotation:4},{yPercent:0,opacity:1,rotation:0,stagger:.05,duration:.9,ease:'power4.out'},.1);
+  $$('.cnt',s).forEach(c=>count(c,1.6,.5));
+  try{FX[i]&&FX[i](s,tl)}catch(e){}
+}
+function tick(){if(t0===null)return;const sec=(performance.now()-t0)/1000,m=Math.floor(sec/60),ss=String(Math.floor(sec%60)).padStart(2,'0');const c=$('#nClock');c.textContent=`${m}:${ss} / 4:00`;c.classList.toggle('late',sec>240)}
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(cur+1)}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(cur-1)}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(N-1);
+  else if(e.key==='f'||e.key==='F'){const d=document.documentElement;(document.fullscreenElement?document.exitFullscreen():d.requestFullscreen&&d.requestFullscreen()).catch?.(()=>{})}
+  else if(e.key==='n'||e.key==='N')$('#notes').classList.toggle('on');
+  else if(e.key==='r'||e.key==='R'){t0=performance.now();tick()}
+});
+$('#next').onclick=()=>go(cur+1);$('#prev').onclick=()=>go(cur-1);
+$('#stage').addEventListener('click',()=>go(cur+1));
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)go(cur+(dx<0?1:-1));tx=null});
+addEventListener('resize',fit);fit();
+const h=/^#s(\d+)$/.exec(location.hash);go(h?(+h[1]-1):0);
+setTimeout(()=>{const hi=$('#hint');if(hi)hi.style.opacity=0},6000);
+}
+</script>
+</body>
+</html>
